@@ -31,16 +31,16 @@ Set-StrictMode -Version Latest
 [System.Threading.Thread]::CurrentThread.CurrentUICulture = 'en-US'
 
 #region Hash Check
-function Get-FileValidation  {
+function Get-FileValidation {
     [CmdletBinding()]
     param(
-        [Parameter(Mandatory, HelpMessage="Enter path to file")]
+        [Parameter(Mandatory, HelpMessage = "Enter path to file")]
         [string]$SourcePath,
 
-        [Parameter(HelpMessage="Enter hash algorithm (default is SHA256)")]
+        [Parameter(HelpMessage = "Enter hash algorithm (default is SHA256)")]
         [string]$Algorithm = "SHA256",
 
-        [Parameter(Mandatory, HelpMessage="Enter hash value from vendor")]
+        [Parameter(Mandatory, HelpMessage = "Enter hash value from vendor")]
         [string]$SourceHash
     )
 
@@ -52,7 +52,7 @@ function Get-FileValidation  {
         return $Result
     }
     catch {
-         Write-Host "An error occured: $($_.Exception.Message)"
+        Write-Host "An error occured: $($_.Exception.Message)"
     } 
 }
 #endregion
@@ -64,11 +64,12 @@ function Write-Result {
         [bool]$Result
     )
     
-    if ($Result){
+    if ($Result) {
         Write-Host "+$('-' * 12)+" -ForegroundColor Green
         Write-Host "| File valid |" -ForegroundColor Green
         Write-Host "+$('-' * 12)+" -ForegroundColor Green
-    } else {
+    }
+    else {
         Write-Host "+$('-' * 14)+" -ForegroundColor Red
         Write-Host "| File corrupt |" -ForegroundColor Red
         Write-Host "+$('-' * 14)+" -ForegroundColor Red
@@ -78,6 +79,6 @@ function Write-Result {
 
 #region Testing
 # As soon as the text file contains new line symbols, the file will no longer get valid under Linux, text content was written in Windows!
-$Value = Get-FileValidation -SourcePath .\mydata.txt -SourceHash "E48FCFCE8DFE07D5AA94209E73AE60B3B0BC32DA2C9EEB07098A9EA15BBE828C"
-Write-Result -Result $Value
+$CheckResult = Get-FileValidation -SourcePath .\mydata.txt -SourceHash "E48FCFCE8DFE07D5AA94209E73AE60B3B0BC32DA2C9EEB07098A9EA15BBE828C"
+Write-Result -Result $CheckResult
 #endregion
