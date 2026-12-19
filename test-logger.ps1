@@ -1,4 +1,5 @@
 <#
+
 Why this script?
 ----------------
 
@@ -13,24 +14,57 @@ Start the script below and type the following CmdLet into your recently opened e
 Get-Content .\testLog.log -Tail 5 -Wait
 
 The output in the external powershell gets updated as the powershell below does. It always should just print the last few lines.
+
+INFO:
+The testLog.log file should not be tracked on git. It will get permanently updated just with numbered lines 
+while testing, so it won't make sense.
+
 #>
 
+# +-------------+
+# | TEST-LOGGER |
+# +-------------+
 
-# Inform user about action
-Write-Host "Start logging..." -ForegroundColor Cyan
+# Cleans the terminal
+Clear-Host
+
+# Setting log path variable
+$logPath = ".\testLog.log"
+
+#  If log file already exists --> remove
+if (Test-Path $logPath) {
+  Remove-Item $logPath -Force
+}
+# If not, create it silently
+else {
+  New-Item -Path $logPath -ItemType File -ProgressAction SilentlyContinue
+}
+
+# Inform user about log file
+Write-Host "Log file created/cleared successfully." -ForegroundColor Green
+
+# Just for spawning terminal messages clearly one after another
+Start-Sleep -Seconds 2
+
+# Informing any watching user about upcoming action
+Write-Host "Logging starts now..." -ForegroundColor Cyan
+Add-Content -Path $logPath -Value "Logging starts now..."
+
+# Setting the maximum line count
+$maxCount = 300
 
 # Add lines to fake log
-for ($i = 0; $i -lt 500; $i++){
-  # Create time stamp
-  $timeStamp = $(Get-Date -Format 'yyyy-MM-dd hh:mm:ss')
+for ($i = 0; $i -lt $maxCount; $i++) {
+  # Create time stamp in 24h format
+  $timeStamp = $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
 
   # Adding formatted line with line number and leading zeros
-  Add-Content -Path ".\testLog.log" -Value ("[LOG] {0} Adding line {1:D3} to log" -f $timeStamp, ($i+1)) -PassThru
+  Add-Content -Path $logPath -Value ("[LOG] {0} Adding line {1:D3} to log" -f $timeStamp, ($i + 1)) -PassThru
 
   # Pausing line addition 
-  Start-Sleep -Seconds 2
+  Start-Sleep -Milliseconds 500
 }
 
 # Inform user about end of action
-Write-Host "Finished logging" -ForegroundColor DarkYellow
-
+Write-Host "Finished logging" -ForegroundColor Cyan
+Add-Content -Path $logPath -Value "Finished logging"
