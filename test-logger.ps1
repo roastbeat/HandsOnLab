@@ -35,9 +35,9 @@ $logPath = ".\testLog.log"
 if (Test-Path $logPath) {
   Remove-Item $logPath -Force
 }
-# Creates log file
-New-Item -Path $logPath -ItemType File | Out-Null
 
+# Creates log file silently
+New-Item -Path $logPath -ItemType File | Out-Null
 
 # Inform user about log file
 Write-Host "Log file created/cleared successfully." -ForegroundColor Green
