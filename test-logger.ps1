@@ -36,6 +36,9 @@ if (Test-Path $logPath) {
   Remove-Item $logPath -Force
 }
 
+# Delay to see file deletion if exists already
+Start-Sleep -Seconds 2
+
 # Creates log file silently
 New-Item -Path $logPath -ItemType File | Out-Null
 
