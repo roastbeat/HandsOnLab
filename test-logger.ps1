@@ -61,10 +61,13 @@ for ($i = 0; $i -lt $maxCount; $i++) {
   $timeStamp = $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
 
   # Adding formatted line with line number and leading zeros
-  Add-Content -Path $logPath -Value ("[LOG] {0} Adding line {1:D3} to log" -f $timeStamp, ($i + 1)) -PassThru
+  Add-Content -Path $logPath -Value ("[LOG] {0} Line {1:D3} was added to log" -f $timeStamp, ($i + 1)) -PassThru
+
+  # Feels more natural like a real log
+  $randomMiliSecs = Get-Random -Minimum 10 -Maximum 2000
 
   # Pausing line addition 
-  Start-Sleep -Milliseconds 500
+  Start-Sleep -Milliseconds $randomMiliSecs
 }
 
 # Inform user about end of action
